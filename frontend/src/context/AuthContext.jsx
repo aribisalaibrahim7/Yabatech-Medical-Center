@@ -51,10 +51,8 @@ export function AuthProvider({ children }) {
 
   logoutRef.current = logout;
 
-  // On mount: validate any existing token against the server.
-  // In in-memory mode the server is wiped on every restart, so previously
-  // issued JWTs reference user IDs that no longer exist → 403.
-  // We detect this and auto-logout so the user sees the login screen.
+  // On mount: validate any existing token against the active session store.
+  // If expired or invalid, auto-logout so the user sees the login screen.
   useEffect(() => {
     if (validatedStoredTokenRef.current) return;
     validatedStoredTokenRef.current = true;
@@ -70,7 +68,7 @@ export function AuthProvider({ children }) {
     })
       .then((res) => {
         if (res.status === 401 || res.status === 403) {
-          console.warn('Stored session is no longer valid (server may have restarted). Clearing session.');
+          console.warn('Stored session is expired or invalid. Clearing session.');
           logoutRef.current();
         }
       })

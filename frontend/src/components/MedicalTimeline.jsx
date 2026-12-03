@@ -36,7 +36,7 @@ export default function MedicalTimeline({ records, onAddRecord }) {
 
       <div className="relative border-l-2 border-blue-200 ml-4 space-y-8 pl-6">
         {records.map((rec) => {
-          const dateStr = new Date(rec.visitDate).toLocaleDateString('en-US', {
+          const dateStr = new Date(rec.visitDate).toLocaleDateString('en-NG', {
             year: 'numeric',
             month: 'short',
             day: 'numeric',
